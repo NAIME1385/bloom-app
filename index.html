@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7eee5">
+<title>Bloom | هر روز، یک قدم رشد</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--ink:#24483d;--green:#315d4c;--sage:#dce8d1;--sage2:#eef3e8;--cream:#fbf5ed;--paper:#fffdf9;--peach:#f4c5ae;--coral:#df795e;--yellow:#f4d98a;--lav:#e9def0;--muted:#7d8c7f;--line:#e9e5db;--shadow:0 12px 35px #34513b12}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Vazirmatn',Tahoma,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:1180px;margin:auto;padding:22px 24px 100px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:17px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:25px;box-shadow:0 7px 18px #315d4c33}
+.brand h1{font-size:26px;letter-spacing:1px;margin:0;font-weight:900}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:-3px}
+.datepill{background:#fff;border:1px solid var(--line);border-radius:30px;padding:9px 16px;font-size:12px;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;min-height:290px;background:var(--sage);border-radius:30px;overflow:hidden;position:relative;box-shadow:var(--shadow);margin-bottom:22px}
+.hero-copy{padding:34px 38px;display:flex;flex-direction:column;justify-content:center;z-index:1}
+.eyebrow{font-size:12px;color:#527360;font-weight:700;letter-spacing:.3px}
+.hero h2{font-size:clamp(28px,4vw,43px);line-height:1.35;margin:12px 0 8px;font-weight:900;max-width:520px}
+.hero p{color:#60796a;margin:0 0 20px;font-size:14px}
+.primary{background:var(--green);color:white;padding:12px 22px;border-radius:15px;font-weight:700;width:max-content;box-shadow:0 7px 15px #315d4c25}
+.hero-art{position:relative;min-height:270px}.hero-art img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 42%;mix-blend-mode:multiply;opacity:.94}
+.hero-sticker{position:absolute;bottom:18px;left:20px;background:#fffdf0;border-radius:18px;padding:10px 15px;font-size:12px;box-shadow:var(--shadow);transform:rotate(-4deg)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:24px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:var(--shadow)}
+.stat span{font-size:11px;color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:3px}.stat em{font-size:11px;color:#71917c;font-style:normal}
+.layout{display:grid;grid-template-columns:1.35fr .85fr;gap:20px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:21px;box-shadow:var(--shadow);margin-bottom:18px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.panel h3{margin:0;font-size:17px}.sub{color:var(--muted);font-size:11px;margin-top:4px}
+.linkbtn{background:var(--sage2);color:var(--green);border-radius:12px;padding:8px 12px;font-size:11px;font-weight:700}
+.tasklist{display:grid;gap:9px}.task{display:flex;align-items:center;gap:10px;background:#fbfaf5;border:1px solid #efede5;border-radius:15px;padding:11px 12px}
+.task input{accent-color:var(--green);width:18px;height:18px}.task label{flex:1;font-size:13px}.task.done label{text-decoration:line-through;color:#9aa79b}.tag{font-size:10px;color:#8b7967;background:#f6eadf;padding:5px 8px;border-radius:20px}
+.addrow{display:flex;gap:8px;margin-top:12px}.addrow input,.field{min-width:0;width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 12px;color:var(--ink);outline:none}.addrow input:focus,.field:focus{border-color:#9bb8a1}
+.days{display:grid;grid-template-columns:repeat(10,1fr);gap:7px}.day{background:#f5f4ed;border-radius:12px;padding:9px 2px;text-align:center;color:#7b8b7e;font-size:10px}.day b{display:block;color:var(--ink);font-size:13px}.day.active{background:var(--green);color:#e9f1e7}.day.active b{color:#fff}.day.done{background:#dce9d3;color:var(--green)}
+.progressbar{height:10px;background:#edf0e7;border-radius:20px;overflow:hidden;margin:12px 0 7px}.progressbar i{display:block;height:100%;background:linear-gradient(90deg,#7eaa85,#315d4c);border-radius:20px;width:0;transition:.3s}
+.chart{height:118px;display:flex;align-items:end;gap:8px;padding:12px 5px 0;border-bottom:1px solid var(--line)}
+.barwrap{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px}.bar{width:min(24px,75%);background:#d8e5d0;border-radius:8px 8px 3px 3px;min-height:4px}.bar.today{background:var(--coral)}.barwrap small{font-size:9px;color:var(--muted)}
+.challenge{display:grid;grid-template-columns:100px 1fr;gap:14px;align-items:center;background:#f7eee5;border-radius:18px;overflow:hidden;padding:8px}
+.challenge img{width:100px;height:112px;object-fit:cover;border-radius:13px}.challenge p{font-size:12px;line-height:1.8;margin:5px 0 9px;color:#6e796c}
+.words{display:grid;gap:9px}.word{display:flex;justify-content:space-between;align-items:center;background:#f6f5ee;padding:10px 12px;border-radius:13px}.word strong{font-size:13px}.word span{font-size:11px;color:var(--muted)}
+.quote{background:#e8efdf;border-radius:18px;padding:17px 18px;display:flex;align-items:center;gap:14px}.quote img{width:75px;height:75px;object-fit:cover;border-radius:13px}.quote p{font-weight:800;font-size:14px;margin:0}.quote small{color:var(--muted);font-size:10px}
+.nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#fffdf9ed;backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 10px 30px #213c2b22;border-radius:22px;padding:8px;display:flex;gap:5px;z-index:5}
+.nav button{background:transparent;color:#87968a;border-radius:15px;padding:8px 13px;font-size:11px}.nav button.active{background:var(--green);color:#fff}
+.view{display:none}.view.active{display:block}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fieldgroup label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px}
+.bigimg{width:100%;height:210px;object-fit:cover;border-radius:17px;margin:10px 0}
+.toast{position:fixed;top:15px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;padding:10px 18px;border-radius:20px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:10}.toast.show{opacity:1}
+@media(max-width:760px){.app{padding:15px 14px 100px}.top{margin-bottom:15px}.hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:25px 23px 10px}.hero-art{height:190px}.hero-art img{object-position:center 38%}.hero h2{font-size:30px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:12px 14px}.stat strong{font-size:22px}.layout{grid-template-columns:1fr;gap:0}.panel{padding:17px}.days{grid-template-columns:repeat(5,1fr)}.nav{width:calc(100% - 24px);justify-content:space-around}.nav button{padding:9px 8px;font-size:10px}.formgrid{grid-template-columns:1fr}}
+
+/* Bloom colorful illustrated redesign */
+:root{--ink:#29344f;--green:#4b3b83;--sage:#e8ddff;--sage2:#f5edff;--cream:#fff8f1;--paper:#fffefe;--peach:#ffd8c9;--coral:#ff806e;--yellow:#ffe08a;--lav:#e8dcff;--muted:#77758d;--line:#eee5f2;--shadow:0 12px 32px #493b6818}
+body{background:linear-gradient(145deg,#fff8f2 0%,#f9f2ff 48%,#eff9f7 100%);color:var(--ink)}
+.logo{background:linear-gradient(135deg,#9b65dc,#f27d9b 55%,#ffb56d);box-shadow:0 8px 20px #9b65dc44}
+.brand h1{color:#59408c}
+.datepill{background:#fff7;border-color:#eadcf4;color:#74648b}
+.hero{background:linear-gradient(115deg,#f9c9d8 0%,#e6d9ff 48%,#d8f0e5 100%);box-shadow:0 15px 35px #8d68ad20}
+.hero-copy{background:linear-gradient(90deg,#fff5 0%,transparent 100%)}
+.eyebrow{color:#79549b}.hero h2{color:#3f315f}.hero p{color:#655b79}
+.primary{background:linear-gradient(120deg,#7654c8,#aa63c5 55%,#e4779d);box-shadow:0 8px 18px #9562c744}
+.stats .stat:nth-child(1){background:linear-gradient(145deg,#fff1d2,#fffaf0);border-color:#f8dfaa}
+.stats .stat:nth-child(2){background:linear-gradient(145deg,#e1f5e9,#f8fff9);border-color:#ccebd8}
+.stats .stat:nth-child(3){background:linear-gradient(145deg,#f0e4ff,#fff9ff);border-color:#e4d1ff}
+.stats .stat:nth-child(4){background:linear-gradient(145deg,#ffe4e6,#fff8f7);border-color:#f8d1d7}
+.stat strong{color:#4b3b83}.stat:nth-child(1) strong{color:#bd7a25}.stat:nth-child(2) strong{color:#398568}.stat:nth-child(4) strong{color:#d66b83}
+.panel{border-color:#eee3f4;box-shadow:0 10px 28px #65508010}
+.panel:nth-child(4n+1){background:linear-gradient(145deg,#fff,#fff9fc)}
+.linkbtn{background:linear-gradient(120deg,#f1e7ff,#ffe8ef);color:#67469a}
+.task{background:linear-gradient(100deg,#fffdfb,#f9f5ff);border-color:#eee6f4}.task input{accent-color:#9561c9}
+.days .day:nth-child(4n+1){background:#fff0d6;color:#9c6c28}.days .day:nth-child(4n+2){background:#e5f5ec;color:#42856a}.days .day:nth-child(4n+3){background:#f1e7ff;color:#7954a6}.days .day:nth-child(4n){background:#ffe7eb;color:#bd647b}.days .day.active{background:linear-gradient(135deg,#8059c8,#d16fa9);color:white}.days .day.active b{color:white}
+.progressbar{background:#f1e8f4}.progressbar i{background:linear-gradient(90deg,#ffb85c,#ed7d9c,#9b69d1,#69b99c)}
+.bar{background:linear-gradient(180deg,#c5a5ef,#8c68ca)}.bar.today{background:linear-gradient(180deg,#ffad8b,#ef7187)}
+.challenge{background:linear-gradient(110deg,#fff0d7,#fce6f1 52%,#e9e1ff)}
+.quote{background:linear-gradient(110deg,#e5f4e9,#f4e9ff 60%,#ffe8df)}
+.tag{background:#fff0d9;color:#a16b31}
+.bigimg{box-shadow:0 8px 22px #59417a18;border:4px solid white}
+.nav{background:#fffdf9ed;border-color:#eadcf3}.nav button.active{background:linear-gradient(120deg,#7654c8,#d16fa9);color:white}
+#english .panel{background:linear-gradient(140deg,#fff,#fff5f8 50%,#f5f0ff)}
+#english .panel>div[style*="background:#eef3e8"]{background:linear-gradient(120deg,#fff0d5,#e8f6ee,#f0e6ff)!important}
+#challenges .panel{background:linear-gradient(135deg,#fff,#fff5e8 45%,#f7edff)}
+#progress .panel{background:linear-gradient(135deg,#fff,#f2f7ff 55%,#f9efff)}
+.hero-art img{object-fit:contain;mix-blend-mode:multiply;background:transparent}
+.challenge img,.quote img{border:3px solid #fff;box-shadow:0 5px 15px #59417a20}
+@media(max-width:760px){.hero{background:linear-gradient(155deg,#f8cbdc,#e8dcff 60%,#d9f1e5)}.hero-art{height:210px}.hero-art img{object-fit:contain}}
+
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">✿</div><div><h1>Bloom</h1><small>little steps, lovely growth</small></div></div>
+ <div class="datepill" id="todayDate">امروز، روز تازه‌ایه</div>
+</header>
+
+<section class="view active" id="home">
+ <div class="hero">
+  <div class="hero-copy"><div class="eyebrow">YOUR 20-DAY GROWTH JOURNEY ✦</div><h2>قرار نیست یک‌شبه شکوفا بشی؛<br>فقط ادامه بده.</h2><p>هر قدم کوچیک، تو رو به نسخه‌ای که دوست داری نزدیک‌تر می‌کنه.</p><button class="primary" onclick="showView('plan')">شروع برنامه‌ریزی من ←</button></div>
+  <div class="hero-art"><img src="assets/journaling-girl.jpg" alt="تصویر دختر در حال نوشتن برنامه"><div class="hero-sticker">✧ این مسیر مال توئه</div></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><span>پیشرفت کلی</span><strong id="overall">۰٪</strong><em>آروم و پیوسته 🌱</em></div>
+  <div class="stat"><span>کارهای انجام‌شده</span><strong id="doneCount">۰</strong><em>هر کدوم یک برده</em></div>
+  <div class="stat"><span>امتیازهای تو</span><strong id="points">۰</strong><em>ستاره‌های تلاش ✦</em></div>
+  <div class="stat"><span>روزهای فعال</span><strong id="activeDays">۰</strong><em>روزهایی که رشد کردی</em></div>
+ </div>
+ <div class="layout">
+  <div>
+   <div class="panel">
+    <div class="panel-head"><div><h3>کارهای امروز من</h3><div class="sub" id="todaySub">قدم‌های کوچیک امروز</div></div><button class="linkbtn" onclick="showView('plan')">همه کارها</button></div>
+    <div class="tasklist" id="todayTasks"></div>
+    <div class="addrow"><input id="quickTask" placeholder="یک کار کوچیک اضافه کن..."><button class="linkbtn" onclick="quickAdd()">افزودن +</button></div>
+   </div>
+   <div class="panel">
+    <div class="panel-head"><div><h3>مسیر ۲۰ روزه</h3><div class="sub">رشدت رو روز به روز ببین</div></div><button class="linkbtn" onclick="showView('plan')">مشاهده نقشه</button></div>
+    <div class="days" id="miniDays"></div>
+    <div class="progressbar"><i id="mainProgress"></i></div><div class="sub" id="progressText">هنوز اول راهی؛ شروع کن!</div>
+   </div>
+  </div>
+  <div>
+   <div class="panel"><div class="panel-head"><div><h3>چالش کوچک امروز</h3><div class="sub">یک کار برای حال بهترت</div></div><span class="tag">+۱۰ امتیاز</span></div>
+    <div class="challenge"><img src="assets/watering-growth.jpg" alt="آبیاری گل‌ها"><div><strong id="challengeTitle">به خودت رسیدگی کن</strong><p id="challengeText">۱۰ دقیقه برای کاری که دوست داری وقت بگذار.</p><button class="linkbtn" id="challengeBtn" onclick="completeChallenge()">انجام شد ✓</button></div></div>
+   </div>
+   <div class="panel"><div class="panel-head"><div><h3>۵ واژه انگلیسی امروز</h3><div class="sub">هر روز، پنج واژه تازه</div></div><button class="linkbtn" onclick="showView('english')">یادگیری</button></div><div class="words" id="homeWords"></div></div>
+   <div class="quote"><img src="assets/affirmation.jpg" alt="پیام انگیزشی"><div><p>من دارم برای خودم تلاش می‌کنم ♡</p><small>یادت نره به خودت افتخار کنی.</small></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="plan">
+ <div class="panel">
+  <div class="panel-head"><div><h3>نقشه راه من</h3><div class="sub">هدفت رو بنویس و مسیر ۲۰ روزه‌ات رو بساز.</div></div><span class="tag">20 DAYS</span></div>
+  <div class="formgrid">
+   <div class="fieldgroup"><label>هدف اصلی من</label><input class="field" id="goalInput" placeholder="مثلاً: منظم‌تر درس بخونم"></div>
+   <div class="fieldgroup"><label>کارهایی که می‌خوام انجام بدم (هر خط یک کار)</label><textarea class="field" id="bulkTasks" rows="3" placeholder="مرور درس‌ها&#10;یادگیری زبان&#10;پیاده‌روی"></textarea></div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="primary" onclick="autoPlan()">تقسیم خودکار در ۲۰ روز ✨</button><button class="linkbtn" onclick="saveGoal()">ذخیره هدف</button></div>
+  <img class="bigimg" src="assets/growth-stages.jpg" alt="مراحل رشد یک گیاه">
+ </div>
+ <div class="panel"><div class="panel-head"><div><h3 id="selectedDayTitle">کارهای روز ۱</h3><div class="sub">روز موردنظرت رو انتخاب کن و کارها رو ویرایش کن.</div></div><span class="tag" id="dayBadge">DAY 01</span></div>
+  <div class="days" id="allDays"></div>
+  <div class="tasklist" id="planTasks" style="margin-top:15px"></div>
+  <div class="addrow"><input id="newTask" placeholder="کار جدید برای این روز..."><button class="linkbtn" onclick="addTask()">افزودن +</button></div>
+ </div>
+</section>
+
+<section class="view" id="progress">
+ <div class="panel"><div class="panel-head"><div><h3>رشد تو در یک نگاه</h3><div class="sub">قرار نیست کامل باشی؛ فقط ادامه بده.</div></div></div>
+  <div class="stats"><div class="stat"><span>درصد تکمیل</span><strong id="pPercent">۰٪</strong></div><div class="stat"><span>کارهای باقی‌مانده</span><strong id="remaining">۰</strong></div><div class="stat"><span>امتیاز</span><strong id="pPoints">۰</strong></div><div class="stat"><span>نشان‌ها</span><strong id="badges">۰</strong></div></div>
+  <h3 style="font-size:14px">روند پیشرفت روزانه</h3><div class="chart" id="chart"></div><div class="progressbar"><i id="progressLine"></i></div>
+  <div class="sub" id="progressCaption">هر تیک، یک قدم رو به جلوست.</div>
+ </div>
+ <div class="panel"><div class="panel-head"><div><h3>نشان‌های من</h3><div class="sub">برای تلاش‌ها و قدم‌های کوچکت</div></div></div><div id="badgeList" class="words"></div></div>
+ <img class="bigimg" src="assets/keep-growing.jpg" alt="پوستر انگیزشی رشد">
+</section>
+
+<section class="view" id="challenges">
+ <div class="panel"><div class="panel-head"><div><h3>چالش‌های روزانه</h3><div class="sub">ترکیبی از عادت‌های کوچک برای رشد ذهن، بدن و حال خوب.</div></div><span class="tag">+۱۰ امتیاز</span></div>
+  <div class="challenge"><img src="assets/watering-growth.jpg" alt="مراقبت از رشد"><div><strong id="challengeTitle2"></strong><p id="challengeText2"></p><button class="linkbtn" onclick="completeChallenge()">انجام دادم ✓</button></div></div>
+  <img class="bigimg" src="assets/write-note.jpg" alt="نوشتن هدف‌ها">
+ </div>
+</section>
+
+<section class="view" id="english">
+ <div class="panel"><div class="panel-head"><div><h3>English corner</h3><div class="sub">پنج واژه‌ی امروز، همراه با معنی و مثال.</div></div><span class="tag">5 WORDS / DAY</span></div>
+  <img class="bigimg" src="assets/dream-girl.jpg" alt="تصویر الهام‌بخش برای مسیر یادگیری" style="height:190px;object-position:center 35%"><div class="words" id="englishWords"></div>
+  <div style="margin-top:18px;padding:15px;background:#eef3e8;border-radius:16px"><strong>تمرین کوتاه ✎</strong><p id="quizQuestion" style="font-size:13px"></p><div id="quizOptions" class="words"></div><p id="quizResult" class="sub"></p></div>
+ </div>
+ <div class="quote"><img src="assets/journaling-girl.jpg" alt="دختر در حال یادگیری"><div><p>Little by little, every day.</p><small>کم‌کم، هر روز.</small></div></div>
+</section>
+
+<section class="view" id="settings">
+ <div class="panel"><h3>تنظیمات Bloom</h3><p class="sub">اطلاعاتت روی همین مرورگر ذخیره می‌شود.</p>
+  <div class="fieldgroup" style="margin-top:15px"><label>روز فعلی برنامه</label><select class="field" id="currentDay" onchange="setCurrentDay(this.value)"></select></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:15px"><button class="linkbtn" onclick="exportData()">دریافت نسخه پشتیبان</button><label class="linkbtn">بازیابی اطلاعات<input type="file" accept="application/json" onchange="importData(event)" hidden></label><button class="linkbtn" onclick="resetData()">شروع دوباره</button></div>
+ </div>
+ <div class="panel"><h3>درباره Bloom</h3><p style="font-size:13px;line-height:2;color:var(--muted)">Bloom یک فضای شخصی برای هدف‌گذاری، برنامه‌ریزی ۲۰ روزه، ساخت عادت‌های کوچک و یادگیری روزانه است. رشد قرار نیست سریع باشد؛ قرار است مال خودت باشد. 🌱</p></div>
+</section>
+</div>
+<nav class="nav">
+ <button class="active" data-view="home" onclick="showView('home')">خانه</button><button data-view="plan" onclick="showView('plan')">نقشه راه</button><button data-view="progress" onclick="showView('progress')">پیشرفت</button><button data-view="challenges" onclick="showView('challenges')">چالش</button><button data-view="english" onclick="showView('english')">انگلیسی</button><button data-view="settings" onclick="showView('settings')">بیشتر</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
+const challenges=[
+['یک مکث مهربان','۵ دقیقه بدون گوشی استراحت کن.'],['ذهن روشن','سه چیزی که بابتشان خوشحالی بنویس.'],['بدنِ پرانرژی','۱۰ دقیقه حرکت یا پیاده‌روی سبک داشته باش.'],['یادگیری کوچک','۱۵ دقیقه یک موضوع تازه یاد بگیر.'],['فضای مرتب','یک گوشه کوچک از اتاقت را مرتب کن.'],['آب و آرامش','یک لیوان آب بنوش و چند نفس آرام بکش.'],['قدم شجاعانه','کاری را که عقب انداختی، فقط ۱۰ دقیقه شروع کن.'],['مهربانی با خود','یک جمله دلگرم‌کننده برای خودت بنویس.'],['ارتباط خوب','به یک دوست یا عضو خانواده پیام محبت‌آمیز بده.'],['خلاقیت','۱۰ دقیقه نقاشی، نوشتن یا کار خلاقانه انجام بده.']];
+const vocab=[
+[['grow','رشد کردن','I want to grow every day.'],['goal','هدف','My goal is clear.'],['habit','عادت','Reading is a good habit.'],['brave','شجاع','Be brave and try.'],['focus','تمرکز','Focus on one thing.']],
+[['create','خلق کردن','I like to create.'],['believe','باور داشتن','Believe in yourself.'],['effort','تلاش','Your effort matters.'],['calm','آرام','Stay calm.'],['learn','یاد گرفتن','I learn something new.']],
+[['progress','پیشرفت','Small progress is progress.'],['dream','رویا','Follow your dream.'],['change','تغییر','Change takes time.'],['strong','قوی','You are strong.'],['patient','صبور','Be patient with yourself.']]
+];
+let data=JSON.parse(localStorage.getItem('bloom-v3')||'null')||{goal:'',day:1,points:0,tasks:{},challengeDone:[],wordsDone:[],createdAt:Date.now()};
+let selectedDay=1;
+function save(){localStorage.setItem('bloom-v3',JSON.stringify(data));render()}
+function tasksFor(d){return data.tasks[d]||(data.tasks[d]=[])}
+function allTasks(){return Object.values(data.tasks).flat()}
+function doneTasks(){return allTasks().filter(t=>t.done).length}
+function totalTasks(){return allTasks().length}
+function percent(){return totalTasks()?Math.round(doneTasks()/totalTasks()*100):0}
+function todayChallenge(){return challenges[(data.day-1)%challenges.length]}
+function todayWords(){return vocab[(Math.floor((data.day-1)/1))%vocab.length]}
+function showToast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));window.scrollTo({top:0,behavior:'smooth'});render()}
+function saveGoal(){data.goal=$('goalInput').value.trim();save();showToast('هدفت ذخیره شد 🌱')}
+function autoPlan(){let lines=$('bulkTasks').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!lines.length){showToast('اول چند کار وارد کن');return}data.goal=$('goalInput').value.trim();data.tasks={};lines.forEach((t,i)=>{let d=(i%20)+1;tasksFor(d).push({text:t,done:false,id:Date.now()+i})});save();showToast('نقشه راهت ساخته شد ✨')}
+function addTask(){let t=$('newTask').value.trim();if(!t)return;tasksFor(selectedDay).push({text:t,done:false,id:Date.now()});$('newTask').value='';save()}
+function quickAdd(){let t=$('quickTask').value.trim();if(!t)return;tasksFor(data.day).push({text:t,done:false,id:Date.now()});$('quickTask').value='';save()}
+function toggleTask(day,id){let t=tasksFor(day).find(x=>x.id===id);if(!t)return;t.done=!t.done;data.points=Math.max(0,data.points+(t.done?5:-5));save()}
+function deleteTask(day,id){data.tasks[day]=tasksFor(day).filter(t=>t.id!==id);save()}
+function taskHTML(t,d){return `<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${d},${t.id})"><label>${esc(t.text)}</label><button onclick="deleteTask(${d},${t.id})" aria-label="حذف" style="background:none;color:#b9a69a">×</button></div>`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function completeChallenge(){if(data.challengeDone.includes(data.day)){showToast('چالش امروز قبلاً ثبت شده');return}data.challengeDone.push(data.day);data.points+=10;save();showToast('آفرین! ۱۰ امتیاز گرفتی ✨')}
+function selectDay(d){selectedDay=d;renderPlan()}
+function setCurrentDay(d){data.day=+d;selectedDay=data.day;save()}
+function renderPlan(){ $('selectedDayTitle').textContent='کارهای روز '+fa(selectedDay);$('dayBadge').textContent='DAY '+String(selectedDay).padStart(2,'0');$('allDays').innerHTML=Array.from({length:20},(_,i)=>{let d=i+1,ts=tasksFor(d);return `<button class="day ${selectedDay===d?'active':''} ${ts.length&&ts.every(t=>t.done)?'done':''}" onclick="selectDay(${d})"><b>${fa(d)}</b>روز</button>`}).join('');$('planTasks').innerHTML=tasksFor(selectedDay).length?tasksFor(selectedDay).map(t=>taskHTML(t,selectedDay)).join(''):'<div class="sub">برای این روز هنوز کاری ثبت نشده. یک قدم کوچک اضافه کن.</div>'}
+function renderChart(){let html='';for(let d=1;d<=10;d++){let ts=tasksFor(d),v=ts.length?Math.round(ts.filter(t=>t.done).length/ts.length*100):0;html+=`<div class="barwrap"><div class="bar ${d===data.day?'today':''}" style="height:${Math.max(4,v)}%"></div><small>${fa(d)}</small></div>`}$('chart').innerHTML=html}
+function render(){let total=totalTasks(),done=doneTasks(),p=percent();$('overall').textContent=fa(p)+'٪';$('doneCount').textContent=fa(done);$('points').textContent=fa(data.points);$('activeDays').textContent=fa(new Set([...data.challengeDone,...Object.keys(data.tasks).filter(k=>tasksFor(k).some(t=>t.done))]).size);$('mainProgress').style.width=p+'%';$('progressLine').style.width=p+'%';$('progressText').textContent=total?`${fa(done)} از ${fa(total)} کار انجام شده`:'هنوز اول راهی؛ اولین قدم رو بردار!';$('progressCaption').textContent=total?`تا اینجا ${fa(p)}٪ از مسیرت رو طی کردی.`:'با ثبت کارها، نمودار رشدت شکل می‌گیره.';
+$('todaySub').textContent='روز '+fa(data.day)+' از مسیر ۲۰ روزه';$('todayTasks').innerHTML=tasksFor(data.day).length?tasksFor(data.day).map(t=>taskHTML(t,data.day)).join(''):'<div class="sub">برای امروز کاری ثبت نکردی؛ می‌تونی از نقشه راه اضافه کنی.</div>';
+$('miniDays').innerHTML=Array.from({length:10},(_,i)=>{let d=i+1,ts=tasksFor(d);return `<div class="day ${data.day===d?'active':''} ${ts.length&&ts.every(t=>t.done)?'done':''}"><b>${fa(d)}</b>روز</div>`}).join('');
+let ch=todayChallenge();$('challengeTitle').textContent=ch[0];$('challengeText').textContent=ch[1];$('challengeTitle2').textContent=ch[0];$('challengeText2').textContent=ch[1];$('challengeBtn').textContent=data.challengeDone.includes(data.day)?'انجام شد ✓':'انجام شد +۱۰';
+$('homeWords').innerHTML=todayWords().map(w=>`<div class="word"><strong>${w[0]}</strong><span>${w[1]}</span></div>`).join('');
+$('englishWords').innerHTML=todayWords().map(w=>`<div class="word"><div><strong>${w[0]}</strong><div class="sub">${w[2]}</div></div><span>${w[1]}</span></div>`).join('');
+$('pPercent').textContent=fa(p)+'٪';$('remaining').textContent=fa(total-done);$('pPoints').textContent=fa(data.points);let b=(done>=1?1:0)+(done>=10?1:0)+(data.challengeDone.length>=1?1:0)+(p===100&&total>0?1:0);$('badges').textContent=fa(b);$('badgeList').innerHTML=[['🌱','شروع‌کننده','اولین کارت را انجام دادی',done>=1],['📚','اهل استمرار','۱۰ کار را کامل کردی',done>=10],['🌼','مراقب خودم','یک چالش را انجام دادی',data.challengeDone.length>=1],['🏆','شکوفایی','تمام کارهای برنامه را انجام دادی',p===100&&total>0]].map(x=>`<div class="word"><div><strong>${x[0]} ${x[1]}</strong><div class="sub">${x[2]}</div></div><span>${x[3]?'دریافت شد ✓':'قفل'}</span></div>`).join('');
+renderPlan();renderChart();$('goalInput').value=data.goal||'';$('currentDay').innerHTML=Array.from({length:20},(_,i)=>`<option value="${i+1}" ${data.day===i+1?'selected':''}>روز ${fa(i+1)}</option>`).join('');
+let q=todayWords()[0];$('quizQuestion').textContent=`معنی واژه‌ی «${q[0]}» چیست؟`;$('quizOptions').innerHTML=[q[1],...todayWords().filter(x=>x!==q).slice(0,2).map(x=>x[1])].sort(()=>Math.random()-.5).map(x=>`<button class="word" onclick="quiz('${x.replace(/'/g,"\\'")}','${q[1].replace(/'/g,"\\'")}')">${x}</button>`).join('');
+let now=new Date();$('todayDate').textContent=now.toLocaleDateString('fa-IR',{weekday:'long',month:'long',day:'numeric'});
+}
+function quiz(a,b){$('quizResult').textContent=a===b?'آفرین! جواب درست بود 🌟':'اشکالی نداره؛ دوباره معنی واژه رو مرور کن.';if(a===b&&!data.wordsDone.includes(data.day)){data.wordsDone.push(data.day);data.points+=5;save()}}
+function exportData(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='bloom-backup.json';a.click();URL.revokeObjectURL(u)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{data=JSON.parse(r.result);save();showToast('اطلاعات بازیابی شد')}catch{showToast('فایل پشتیبان معتبر نیست')}};r.readAsText(f)}
+function resetData(){if(confirm('همه اطلاعات Bloom پاک شود؟')){data={goal:'',day:1,points:0,tasks:{},challengeDone:[],wordsDone:[],createdAt:Date.now()};save();showToast('Bloom از نو شروع شد')}}
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script>
+</body></html>
